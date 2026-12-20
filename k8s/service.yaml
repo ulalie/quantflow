@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: indicators-api
+  labels: { app: indicators-api, project: quantflow, variant: "12" }
+spec:
+  type: NodePort                       # снаружи учебного кластера: localhost:30080 (kind-cluster.yaml); в облаке — балансировщик
+  selector: { app: indicators-api }
+  ports: [{ port: 80, targetPort: http, nodePort: 30080 }]

@@ -1,0 +1,17 @@
+# Статический анализ (вариант 12, LIMA).
+# Любая находка из включённых групп — ошибка (WarningsAsErrors), конвейер останавливается.
+# Исключены две стилевые проверки, которые на опорном проекте дают ложные срабатывания:
+#  - bugprone-easily-swappable-parameters: функции вида f(double a, double b) — норма для расчётного кода;
+#  - performance-unnecessary-value-param: serve_client(...) намеренно принимает копии,
+#    потому что выполняется в отдельном потоке и не должна ссылаться на чужие данные;
+#  - bugprone-narrowing-conversions: long -> double в выводе статистики mc-var, потеря точности не важна.
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  performance-*,
+  -performance-unnecessary-value-param
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/core/include/.*'

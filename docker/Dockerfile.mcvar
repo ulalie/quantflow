@@ -1,0 +1,13 @@
+FROM ubuntu:24.04 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j && ctest --test-dir build
+
+FROM ubuntu:24.04
+RUN useradd --system --uid 10001 quant
+COPY --from=build /src/build/apps/mc-var/mc-var /usr/local/bin/
+COPY --from=build /src/build/apps/quant-cli/quant-cli /usr/local/bin/
+USER quant
+ENTRYPOINT ["mc-var"]

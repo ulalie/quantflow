@@ -1,0 +1,14 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: indicators-api
+  labels: { app: indicators-api, project: quantflow, variant: "12" }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: indicators-api }
+  minReplicas: 2                       # вариант 12: границы 2–10
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 60 }   # вариант 12: 60 % от запроса 100m = 60m на под

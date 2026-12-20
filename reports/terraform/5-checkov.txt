@@ -1,0 +1,5 @@
+terraform scan results:
+
+Passed checks: 79, Failed checks: 0, Skipped checks: 9
+
+

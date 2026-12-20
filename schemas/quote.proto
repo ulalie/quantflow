@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package quant.v1;
+
+// Сервис котировок: четыре типа вызовов gRPC на одном примере.
+service QuoteService {
+  // 1. Унарный вызов: один запрос — один ответ
+  rpc GetIndicators (IndicatorRequest) returns (IndicatorReply);
+  // 2. Потоковый ответ сервера: один запрос — поток котировок
+  rpc StreamTicks (StreamRequest) returns (stream Quote);
+  // 3. Потоковый запрос клиента: поток котировок — одна сводка
+  rpc UploadTicks (stream Quote) returns (UploadSummary);
+  // 4. Двунаправленный поток: на каждую котировку — текущие индикаторы
+  rpc LiveIndicators (stream Quote) returns (stream IndicatorReply);
+    rpc StreamBatches (BatchRequest) returns (stream QuoteBatch);
+
+}
+
+message Quote {
+  string symbol      = 1;
+  int64  ts_ms       = 2;
+  int64  price_cents = 3;
+  int64  volume      = 4;
+}
+
+message IndicatorRequest {
+  string symbol = 1;
+  int32  count  = 2;
+  int32  sma    = 3;
+  int32  rsi    = 4;
+}
+
+message IndicatorReply {
+  string symbol = 1;
+  int32  count  = 2;
+  double last   = 3;
+  double sma    = 4;
+  double rsi    = 5;   // 0, пока котировок меньше периода + 1
+}
+
+message StreamRequest {
+  string symbol   = 1;
+  int32  count    = 2;
+  int32  delay_ms = 3;  // искусственная задержка между сообщениями
+}
+
+message UploadSummary {
+  int32  received  = 1;
+  double min_price = 2;
+  double max_price = 3;
+  double mean_price = 4;
+}
+
+message QuoteBatch {
+  repeated Quote quotes = 1;
+}
+message BatchRequest {
+  string symbol     = 1;
+  int32  count      = 2;
+  int32  batch_size = 3;
+}

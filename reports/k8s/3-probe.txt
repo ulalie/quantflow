@@ -1,0 +1,26 @@
+deployment.apps/indicators-api env updated
+NAME                              READY   STATUS    RESTARTS   AGE
+indicators-api-55995fbdd9-wcc6r   0/1     Running   0          25s
+indicators-api-57dcd6ffb5-bpv57   1/1     Running   0          2m56s
+indicators-api-57dcd6ffb5-pzzrg   1/1     Running   0          2m57s
+indicators-api-57dcd6ffb5-wr656   1/1     Running   0          2m57s
+--- адреса службы
+10.244.0.14 ready=true
+10.244.0.15 ready=true
+10.244.0.16 ready=true
+10.244.0.19 ready=false
+--- события нового пода
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  25s               default-scheduler  Successfully assigned default/indicators-api-55995fbdd9-wcc6r to quantflow-control-plane
+  Normal   Pulled     25s               kubelet            spec.containers{api}: Container image "quantflow/indicators-api-secure:var12" already present on machine and can be accessed by the pod
+  Normal   Created    25s               kubelet            spec.containers{api}: Container created
+  Normal   Started    25s               kubelet            spec.containers{api}: Container started
+  Warning  Unhealthy  5s (x6 over 25s)  kubelet            spec.containers{api}: Readiness probe failed: Get "http://10.244.0.19:8080/health": dial tcp 10.244.0.19:8080: connect: connection refused
+--- снаружи
+{"auth":true,"service":"indicators-api","status":"ok","tls":false,"version":"2.0.0"}
+Waiting for deployment "indicators-api" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+deployment.apps/indicators-api env updated
+deployment "indicators-api" successfully rolled out

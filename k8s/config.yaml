@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: variant
+  labels: { app: indicators-api, project: quantflow, variant: "12" }
+data:                       # паспорт варианта 12 — конфигурация отделена от образа
+  SYMBOL: "LIMA"
+  SEED: "1444"
+  BASE: "14000"
+  STEP: "6"
+  INTERVAL: "250"
+  RATE_LIMIT_RPS: "2"       # ведро токенов, как в занятии 12
+  RATE_LIMIT_BURST: "6"
+# Секрет токена JWT в репозиторий не кладётся: объект Secret indicators-jwt
+# создаётся из .env командой (см. k8s/README.md):
+#   kubectl create secret generic indicators-jwt --from-literal=JWT_SECRET="$(grep ^JWT_SECRET= .env | cut -d= -f2-)"

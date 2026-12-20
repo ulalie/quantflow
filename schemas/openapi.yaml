@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: indicators-api
+  description: Расчёт технических индикаторов по ряду цен. Учебный сервис курса.
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8080
+    description: локальный запуск в контейнере
+paths:
+  /health:
+    get:
+      summary: Проверка работоспособности
+      description: Используется оркестратором и балансировщиком нагрузки.
+      responses:
+        "200":
+          description: сервис готов принимать запросы
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, instance]
+                properties:
+                  status: { type: string, example: ok }
+                  service: { type: string, example: indicators-api }
+                  instance: { type: string, description: имя экземпляра, example: 9f3c1b2e4d5a }
+  /v1/indicators:
+    post:
+      summary: Расчёт индикаторов по переданному ряду цен
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prices]
+              properties:
+                prices:
+                  type: array
+                  minItems: 2
+                  items: { type: number, minimum: 0, exclusiveMinimum: true }
+                  description: ряд положительных цен
+                sma: { type: integer, minimum: 1, default: 5 }
+                ema: { type: integer, minimum: 1, default: 10 }
+                rsi: { type: integer, minimum: 1, default: 14 }
+      responses:
+        "200":
+          description: индикаторы рассчитаны
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Indicators" }
+        "400":
+          description: тело запроса некорректно
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: ряд короче наибольшего окна
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/series/{symbol}:
+    get:
+      summary: Расчёт индикаторов по ряду инструмента
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Z]+$" }
+          description: название инструмента варианта
+        - name: count
+          in: query
+          schema: { type: integer, minimum: 30, maximum: 100000, default: 1000 }
+        - name: sma
+          in: query
+          schema: { type: integer, minimum: 1, default: 5 }
+        - name: ema
+          in: query
+          schema: { type: integer, minimum: 1, default: 10 }
+        - name: rsi
+          in: query
+          schema: { type: integer, minimum: 1, default: 14 }
+      responses:
+        "200":
+          description: индикаторы рассчитаны
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Indicators" }
+        "400":
+          description: параметр вне допустимого диапазона
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: инструмент не найден
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/series/{symbol}/returns:
+    get:
+      summary: Статистика логарифмических доходностей ряда инструмента
+      description: >
+        Доходности r_i = ln(p_i / p_{i-1}) по ряду из count котировок (count - 1 значений).
+        stddev — выборочное СКО и совпадает с полем volatility ресурса /v1/series/{symbol}.
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Z]+$" }
+          description: название инструмента варианта
+        - name: count
+          in: query
+          schema: { type: integer, minimum: 30, maximum: 100000, default: 1000 }
+          description: число котировок в ряду
+      responses:
+        "200":
+          description: статистика рассчитана
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Returns" }
+        "400":
+          description: параметр count вне допустимого диапазона
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: инструмент не найден
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Returns:
+      type: object
+      required: [symbol, count, mean, stddev, min, max, positive]
+      properties:
+        symbol: { type: string, example: LIMA }
+        count: { type: integer, minimum: 30, maximum: 100000, description: число котировок в ряду }
+        mean: { type: number, description: среднее логарифмических доходностей }
+        stddev: { type: number, minimum: 0, description: выборочное СКО доходностей (= volatility) }
+        min: { type: number, description: наименьшая доходность }
+        max: { type: number, description: наибольшая доходность }
+        positive: { type: integer, minimum: 0, description: число положительных доходностей }
+    Window:
+      type: object
+      properties:
+        window: { type: integer }
+        value: { type: number }
+    Indicators:
+      type: object
+      required: [count, last, sma, ema, rsi, volatility, max_drawdown]
+      properties:
+        symbol: { type: string }
+        count: { type: integer }
+        last: { type: number }
+        sma: { $ref: "#/components/schemas/Window" }
+        ema: { $ref: "#/components/schemas/Window" }
+        rsi:
+          type: object
+          properties:
+            period: { type: integer }
+            value: { type: number }
+        volatility: { type: number }
+        max_drawdown: { type: number }
+    Error:
+      type: object
+      required: [error, status]
+      properties:
+        error: { type: string }
+        status: { type: integer }

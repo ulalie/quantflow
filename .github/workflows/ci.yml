@@ -1,0 +1,128 @@
+name: ci
+# Конвейер сквозного проекта quantflow (вариант 12, LIMA): сборка и тесты (матрица + ячейка с санитайзерами),
+# контроль качества модели (порог 5 %), статический анализ (шаг варианта), образ, дымовой тест, публикация.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read            # минимальные права по умолчанию
+
+jobs:
+  build-test:
+    name: build (${{ matrix.compiler }}, ${{ matrix.build_type }}${{ matrix.sanitize && ', sanitize' || '' }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        build_type: [Debug, Release]
+        compiler: [gcc, clang]
+        include:                    # пятая ячейка: проверки стандартной библиотеки и санитайзеры (занятие 13, задание 2)
+          - compiler: gcc
+            build_type: Debug
+            sanitize: true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Зависимости
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake ninja-build clang
+      - name: Конфигурация
+        run: |
+          if [ "${{ matrix.compiler }}" = "clang" ]; then export CXX=clang++; else export CXX=g++; fi
+          FLAGS=""
+          if [ "${{ matrix.sanitize }}" = "true" ]; then
+            FLAGS="-D_GLIBCXX_ASSERTIONS -fsanitize=address,undefined -fno-omit-frame-pointer"
+          fi
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_CXX_FLAGS="$FLAGS"
+      - name: Сборка
+        run: cmake --build build
+      - name: Тесты
+        run: ctest --test-dir build --output-on-failure
+      - name: Артефакт (только gcc Release)
+        if: matrix.compiler == 'gcc' && matrix.build_type == 'Release' && !matrix.sanitize
+        uses: actions/upload-artifact@v7
+        with:
+          name: quant-cli
+          path: build/apps/quant-cli/quant-cli
+
+  model-gate:
+    name: model quality gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Модель должна быть не хуже базового уровня более чем на 5 %
+        working-directory: services/risk-model
+        run: python3 eval_model.py --min-improvement 0.05
+
+  static-analysis:                 # вариант 12 (LIMA): дополнительный шаг — статический анализ
+    name: static analysis (clang-tidy)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Зависимости
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake ninja-build clang clang-tidy
+      - name: База компиляции (compile_commands.json)
+        run: CXX=clang++ cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+      - name: Статический анализ — любая находка останавливает конвейер
+        run: run-clang-tidy -p build -quiet -config-file=.clang-tidy "$PWD/(core|apps|tests)/"
+
+  image:
+    name: image (build, smoke test, push)
+    needs: [build-test, model-gate, static-analysis]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write      # публикация в GitHub Container Registry
+    steps:
+      - uses: actions/checkout@v7
+      - name: Имя образа в нижнем регистре
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/indicators-api" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v4
+      - name: Метаданные образа
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,format=short,prefix={{date 'YYYYMMDD'}}-sha-
+      - name: Сборка для проверки
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: services/indicators-api/Dockerfile
+          load: true
+          tags: indicators-api:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Дымовой тест контейнера
+        run: |
+          docker run -d --name smoke -p 8080:8080 \
+            -e SYMBOL=LIMA -e SEED=1444 -e BASE=14000 -e STEP=6 -e INTERVAL=250 indicators-api:test
+          for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/health && break; sleep 1; done
+          # контрольные значения варианта 12 (таблица Г.4): last 139.16, sma(6) 139.1267, rsi(7) 60.3804
+          curl -fsS "http://127.0.0.1:8080/v1/series/LIMA?count=1000&sma=6&ema=18&rsi=7" | python3 -c "
+          import sys, json
+          d = json.load(sys.stdin)
+          assert d['count'] == 1000 and d['last'] == 139.16, d
+          assert abs(d['sma']['value'] - 139.1267) < 1e-4 and abs(d['rsi']['value'] - 60.3804) < 1e-4, d
+          print('дымовой тест: значения совпадают с таблицей Г.4')"
+          docker rm -f smoke
+      - name: Вход в GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Публикация
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: services/indicators-api/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha

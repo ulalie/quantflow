@@ -1,0 +1,33 @@
+docker_image.api: Refreshing state... [id=sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1quantflow/indicators-api:var12]
+docker_container.api: Refreshing state... [id=b7c887cf420bde7e84fd0bd5de780e594f449126922df4010edd2ba9fbca5935]
+data.aws_iam_policy_document.assume: Reading...
+aws_sqs_queue.dlq: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq]
+aws_s3_bucket.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_sqs_queue.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts]
+aws_sqs_queue.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_s3_bucket.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_dynamodb_table.windows: Refreshing state... [id=quantflow-var12-windows]
+data.aws_iam_policy_document.assume: Read complete after 0s [id=1077804475]
+aws_iam_role.app: Refreshing state... [id=quantflow-var12-app]
+data.aws_iam_policy_document.alerts_queue: Reading...
+aws_sns_topic_subscription.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3]
+data.aws_iam_policy_document.alerts_queue: Read complete after 0s [id=3983993385]
+aws_sqs_queue_policy.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sqs_queue_redrive_policy.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_s3_bucket_public_access_block.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_versioning.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_server_side_encryption_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_public_access_block.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_versioning.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_server_side_encryption_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_lifecycle_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_lifecycle_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+data.aws_iam_policy_document.app: Reading...
+data.aws_iam_policy_document.app: Read complete after 0s [id=3878925153]
+aws_iam_role_policy.app: Refreshing state... [id=quantflow-var12-app:least-privilege]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,0 +1,10 @@
+[
+ {
+  "Statement": [
+   {"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::cloud-lab-var12/raw/*"},
+   {"Effect": "Allow", "Action": "s3:PutObject", "Resource": "arn:aws:s3:::cloud-lab-var12/reports/*"},
+   {"Effect": "Deny",  "Action": "s3:*", "Resource": "*",
+    "Condition": {"Bool": {"aws:SecureTransport": "false"}}}
+  ]
+ }
+]

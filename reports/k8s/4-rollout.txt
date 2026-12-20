@@ -1,0 +1,69 @@
+deployment.apps/indicators-api env updated
+--- через 3 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     33s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     3s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     3s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     2s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m4s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m5s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m5s
+--- через 6 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     36s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     6s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     6s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     5s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m7s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m8s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m8s
+--- через 9 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     39s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     9s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     9s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     8s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m10s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m11s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m11s
+--- через 12 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     42s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     12s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     12s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     11s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m13s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m14s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m14s
+--- через 15 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     45s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     15s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     15s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     14s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m16s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m17s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m17s
+--- через 18 с
+indicators-api-55995fbdd9-wcc6r   0/1   Terminating   0     48s
+indicators-api-567f44ccd4-4xfgs   1/1   Running       0     18s
+indicators-api-567f44ccd4-bkzvv   1/1   Running       0     18s
+indicators-api-567f44ccd4-btzvm   1/1   Running       0     17s
+indicators-api-57dcd6ffb5-bpv57   1/1   Terminating   0     3m19s
+indicators-api-57dcd6ffb5-pzzrg   1/1   Terminating   0     3m20s
+indicators-api-57dcd6ffb5-wr656   1/1   Terminating   0     3m20s
+deployment "indicators-api" successfully rolled out
+deployment.apps/indicators-api 
+REVISION  CHANGE-CAUSE
+6         <none>
+7         <none>
+8         <none>
+
+Warning: resource deployments/indicators-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/indicators-api rolled back
+Waiting for deployment "indicators-api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "indicators-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "indicators-api" rollout to finish: 1 old replicas are pending termination...
+deployment "indicators-api" successfully rolled out
+--- RELEASE после отката:
+[{"name":"RELEASE","value":"r1"}]

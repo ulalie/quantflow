@@ -1,0 +1,19 @@
+# Многоэтапная сборка: на этапе build работает компилятор, в итоговый образ попадают две программы.
+FROM ubuntu:24.04 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+ && cmake --build build -j \
+ && ctest --test-dir build --output-on-failure
+
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 iputils-ping dnsutils netcat-openbsd \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 quant
+COPY --from=build /src/build/apps/tick-feed/tick-server /usr/local/bin/
+COPY --from=build /src/build/apps/tick-feed/tick-client /usr/local/bin/
+USER quant
+EXPOSE 9001
+CMD ["tick-server"]

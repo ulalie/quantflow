@@ -1,0 +1,6 @@
+find_package(Threads REQUIRED)
+add_executable(tick-server server.cpp)
+target_link_libraries(tick-server PRIVATE quant_core Threads::Threads)
+add_executable(tick-client client.cpp)
+target_link_libraries(tick-client PRIVATE quant_core)
+install(TARGETS tick-server tick-client RUNTIME DESTINATION bin)

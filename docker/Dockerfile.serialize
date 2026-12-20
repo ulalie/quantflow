@@ -1,0 +1,20 @@
+# Образ для сравнения форматов: protobuf и nlohmann/json ставятся из репозитория Ubuntu.
+FROM ubuntu:24.04 AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential cmake protobuf-compiler libprotobuf-dev nlohmann-json3-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DQUANT_BUILD_SERIALIZE=ON \
+ && cmake --build build -j \
+ && ctest --test-dir build --output-on-failure
+
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends libprotobuf32t64 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 quant && mkdir /data && chown quant /data
+COPY --from=build /src/build/apps/serialize/serialize-bench /usr/local/bin/
+COPY --from=build /src/build/apps/quant-cli/quant-cli /usr/local/bin/
+USER quant
+WORKDIR /data
+ENTRYPOINT ["serialize-bench"]

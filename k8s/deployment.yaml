@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: indicators-api
+  labels: { app: indicators-api, project: quantflow, variant: "12" }
+spec:
+  replicas: 3                                   # вариант 12; при включённом hpa.yaml число задаёт автомасштабирование (2–10)
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: indicators-api }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }   # обновление без снижения числа готовых реплик
+  template:
+    metadata:
+      labels: { app: indicators-api }
+    spec:
+      securityContext:                          # занятие 12: непривилегированный процесс
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:                # в облаке — поровну по двум зонам доступности
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway     # в учебном кластере одна зона и один узел
+          labelSelector: { matchLabels: { app: indicators-api } }
+      containers:
+        - name: api
+          image: quantflow/indicators-api-secure:var12
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080, name: http }]
+          envFrom:
+            - configMapRef: { name: variant }
+            - secretRef: { name: indicators-jwt }
+          env:
+            - { name: RELEASE, value: "r1" }
+          resources:
+            requests: { cpu: "100m", memory: "32Mi" }   # вариант 12: запрос CPU 100m — от него считается загрузка HPA
+            limits:   { cpu: "500m", memory: "128Mi" }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          readinessProbe:                 # готов ли принимать трафик
+            httpGet: { path: /health, port: http }
+            periodSeconds: 5
+          livenessProbe:                  # жив ли процесс; при отказах — перезапуск контейнера
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3

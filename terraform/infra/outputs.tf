@@ -1,0 +1,9 @@
+output "raw_bucket" { value = aws_s3_bucket.raw.bucket }
+output "reports_bucket" { value = aws_s3_bucket.reports.bucket }
+output "table" { value = aws_dynamodb_table.windows.name }
+output "jobs_queue_url" { value = aws_sqs_queue.jobs.url }
+output "dlq_url" { value = aws_sqs_queue.dlq.url }
+output "alerts_topic_arn" { value = aws_sns_topic.alerts.arn }
+output "alerts_queue_url" { value = aws_sqs_queue.alerts.url }
+output "role_arn" { value = aws_iam_role.app.arn }
+output "app_url" { value = "http://127.0.0.1:${var.app_port}/health" }

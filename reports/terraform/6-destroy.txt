@@ -1,0 +1,917 @@
+docker_image.api: Refreshing state... [id=sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1quantflow/indicators-api:var12]
+docker_container.api: Refreshing state... [id=b7c887cf420bde7e84fd0bd5de780e594f449126922df4010edd2ba9fbca5935]
+data.aws_iam_policy_document.assume: Reading...
+aws_sqs_queue.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sqs_queue.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts]
+aws_sqs_queue.dlq: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq]
+aws_dynamodb_table.windows: Refreshing state... [id=quantflow-var12-windows]
+data.aws_iam_policy_document.assume: Read complete after 0s [id=1077804475]
+aws_s3_bucket.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_iam_role.app: Refreshing state... [id=quantflow-var12-app]
+aws_sns_topic_subscription.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3]
+data.aws_iam_policy_document.alerts_queue: Reading...
+data.aws_iam_policy_document.alerts_queue: Read complete after 0s [id=3983993385]
+aws_sqs_queue_policy.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sqs_queue_redrive_policy.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_s3_bucket_public_access_block.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_server_side_encryption_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_versioning.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_public_access_block.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_versioning.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_lifecycle_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_server_side_encryption_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_lifecycle_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+data.aws_iam_policy_document.app: Reading...
+data.aws_iam_policy_document.app: Read complete after 0s [id=3878925153]
+aws_iam_role_policy.app: Refreshing state... [id=quantflow-var12-app:least-privilege]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_dynamodb_table.windows will be destroyed
+  - resource "aws_dynamodb_table" "windows" {
+      - arn                         = "arn:aws:dynamodb:us-east-1:123456789012:table/quantflow-var12-windows" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "symbol" -> null
+      - id                          = "quantflow-var12-windows" -> null
+      - name                        = "quantflow-var12-windows" -> null
+      - range_key                   = "window_start" -> null
+      - read_capacity               = 0 -> null
+      - region                      = "us-east-1" -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - write_capacity              = 0 -> null
+        # (3 unchanged attributes hidden)
+
+      - attribute {
+          - name = "symbol" -> null
+          - type = "S" -> null
+        }
+      - attribute {
+          - name = "window_start" -> null
+          - type = "N" -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = true -> null
+          - recovery_period_in_days = 35 -> null
+        }
+
+      - ttl {
+          - enabled        = false -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::123456789012:role/quantflow-var12-app" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-20T22:46:39Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "quantflow-var12-app" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "quantflow-var12-app" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - unique_id             = "AROARZPUZDIKC2GJVPN42" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "least-privilege" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:GetObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::quantflow-var12-raw/*"
+                          - Sid      = "ReadRaw"
+                        },
+                      - {
+                          - Action   = "s3:PutObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::quantflow-var12-reports/reports/*"
+                          - Sid      = "WriteReports"
+                        },
+                      - {
+                          - Action   = "dynamodb:PutItem"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:dynamodb:us-east-1:123456789012:table/quantflow-var12-windows"
+                          - Sid      = "WriteWindows"
+                        },
+                      - {
+                          - Action   = [
+                              - "sqs:ReceiveMessage",
+                              - "sqs:DeleteMessage",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs"
+                          - Sid      = "ReceiveJobs"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.app will be destroyed
+  - resource "aws_iam_role_policy" "app" {
+      - id          = "quantflow-var12-app:least-privilege" -> null
+      - name        = "least-privilege" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:GetObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::quantflow-var12-raw/*"
+                      - Sid      = "ReadRaw"
+                    },
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::quantflow-var12-reports/reports/*"
+                      - Sid      = "WriteReports"
+                    },
+                  - {
+                      - Action   = "dynamodb:PutItem"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:us-east-1:123456789012:table/quantflow-var12-windows"
+                      - Sid      = "WriteWindows"
+                    },
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:DeleteMessage",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs"
+                      - Sid      = "ReceiveJobs"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "quantflow-var12-app" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.raw will be destroyed
+  - resource "aws_s3_bucket" "raw" {
+      - arn                         = "arn:aws:s3:::quantflow-var12-raw" -> null
+      - bucket                      = "quantflow-var12-raw" -> null
+      - bucket_domain_name          = "quantflow-var12-raw.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "quantflow-var12-raw.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = false -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "quantflow-var12-raw" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - tags                        = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+        # (4 unchanged attributes hidden)
+
+      - grant {
+          - id          = "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "raw-to-ia" -> null
+          - prefix                                 = "raw/" -> null
+          - tags                                   = {} -> null
+
+          - transition {
+              - days          = 30 -> null
+              - storage_class = "STANDARD_IA" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 7 -> null
+          - enabled                                = true -> null
+          - id                                     = "abort-incomplete-uploads" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket.reports will be destroyed
+  - resource "aws_s3_bucket" "reports" {
+      - arn                         = "arn:aws:s3:::quantflow-var12-reports" -> null
+      - bucket                      = "quantflow-var12-reports" -> null
+      - bucket_domain_name          = "quantflow-var12-reports.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "quantflow-var12-reports.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = false -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "quantflow-var12-reports" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "us-east-1" -> null
+      - tags                        = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                    = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+        # (4 unchanged attributes hidden)
+
+      - grant {
+          - id          = "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 0 -> null
+          - enabled                                = true -> null
+          - id                                     = "archive-reports" -> null
+          - prefix                                 = "reports/" -> null
+          - tags                                   = {} -> null
+
+          - expiration {
+              - days                         = 365 -> null
+              - expired_object_delete_marker = false -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - transition {
+              - days          = 30 -> null
+              - storage_class = "STANDARD_IA" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 7 -> null
+          - enabled                                = true -> null
+          - id                                     = "abort-incomplete-uploads" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = true -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.raw will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "raw" {
+      - bucket                                 = "quantflow-var12-raw" -> null
+      - id                                     = "quantflow-var12-raw" -> null
+      - region                                 = "us-east-1" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "raw-to-ia" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - filter {
+              - prefix = "raw/" -> null
+            }
+
+          - transition {
+              - days          = 30 -> null
+              - storage_class = "STANDARD_IA" -> null
+            }
+        }
+      - rule {
+          - id     = "abort-incomplete-uploads" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - abort_incomplete_multipart_upload {
+              - days_after_initiation = 7 -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.reports will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "reports" {
+      - bucket                                 = "quantflow-var12-reports" -> null
+      - id                                     = "quantflow-var12-reports" -> null
+      - region                                 = "us-east-1" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "archive-reports" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 365 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+              - prefix = "reports/" -> null
+            }
+
+          - transition {
+              - days          = 30 -> null
+              - storage_class = "STANDARD_IA" -> null
+            }
+        }
+      - rule {
+          - id     = "abort-incomplete-uploads" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - abort_incomplete_multipart_upload {
+              - days_after_initiation = 7 -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.raw will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "raw" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "quantflow-var12-raw" -> null
+      - id                      = "quantflow-var12-raw" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_public_access_block.reports will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "reports" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "quantflow-var12-reports" -> null
+      - id                      = "quantflow-var12-reports" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.raw will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "raw" {
+      - bucket                = "quantflow-var12-raw" -> null
+      - id                    = "quantflow-var12-raw" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.reports will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "reports" {
+      - bucket                = "quantflow-var12-reports" -> null
+      - id                    = "quantflow-var12-reports" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.raw will be destroyed
+  - resource "aws_s3_bucket_versioning" "raw" {
+      - bucket                = "quantflow-var12-raw" -> null
+      - id                    = "quantflow-var12-raw" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+  # aws_s3_bucket_versioning.reports will be destroyed
+  - resource "aws_s3_bucket_versioning" "reports" {
+      - bucket                = "quantflow-var12-reports" -> null
+      - id                    = "quantflow-var12-reports" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - versioning_configuration {
+          - mfa_delete = "Disabled" -> null
+          - status     = "Enabled" -> null
+        }
+    }
+
+  # aws_sns_topic.alerts will be destroyed
+  - resource "aws_sns_topic" "alerts" {
+      - application_success_feedback_sample_rate = 0 -> null
+      - arn                                      = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts" -> null
+      - content_based_deduplication              = false -> null
+      - fifo_topic                               = false -> null
+      - firehose_success_feedback_sample_rate    = 0 -> null
+      - http_success_feedback_sample_rate        = 0 -> null
+      - id                                       = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts" -> null
+      - kms_master_key_id                        = "alias/aws/sns" -> null
+      - lambda_success_feedback_sample_rate      = 0 -> null
+      - maximum_message_size                     = 0 -> null
+      - name                                     = "quantflow-var12-alerts" -> null
+      - owner                                    = "123456789012" -> null
+      - policy                                   = jsonencode(
+            {
+              - Id        = "__default_policy_ID"
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "SNS:GetTopicAttributes",
+                          - "SNS:SetTopicAttributes",
+                          - "SNS:AddPermission",
+                          - "SNS:RemovePermission",
+                          - "SNS:DeleteTopic",
+                          - "SNS:Subscribe",
+                          - "SNS:ListSubscriptionsByTopic",
+                          - "SNS:Publish",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceOwner" = "123456789012"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                      - Resource  = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts"
+                      - Sid       = "__default_statement_ID"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - region                                   = "us-east-1" -> null
+      - signature_version                        = 0 -> null
+      - sqs_success_feedback_sample_rate         = 0 -> null
+      - tags                                     = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                                 = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+        # (17 unchanged attributes hidden)
+    }
+
+  # aws_sns_topic_subscription.alerts will be destroyed
+  - resource "aws_sns_topic_subscription" "alerts" {
+      - arn                             = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3" -> null
+      - confirmation_timeout_in_minutes = 1 -> null
+      - confirmation_was_authenticated  = true -> null
+      - endpoint                        = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-alerts" -> null
+      - endpoint_auto_confirms          = false -> null
+      - id                              = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3" -> null
+      - owner_id                        = "123456789012" -> null
+      - pending_confirmation            = false -> null
+      - protocol                        = "sqs" -> null
+      - raw_message_delivery            = false -> null
+      - region                          = "us-east-1" -> null
+      - topic_arn                       = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.alerts will be destroyed
+  - resource "aws_sqs_queue" "alerts" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-alerts" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://127.0.0.1:5001/123456789012/quantflow-var12-alerts" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "quantflow-var12-alerts" -> null
+      - policy                            = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sqs:SendMessage"
+                      - Condition = {
+                          - ArnEquals = {
+                              - "aws:SourceArn" = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "sns.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-alerts"
+                      - Sid       = "FromAlertsTopic"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                          = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - url                               = "http://127.0.0.1:5001/123456789012/quantflow-var12-alerts" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.dlq will be destroyed
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs-dlq" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "quantflow-var12-jobs-dlq" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                          = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - url                               = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue.jobs will be destroyed
+  - resource "aws_sqs_queue" "jobs" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "quantflow-var12-jobs" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - redrive_policy                    = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region                            = "us-east-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - tags_all                          = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "quantflow"
+          - "Variant"   = "12"
+        } -> null
+      - url                               = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs" -> null
+      - visibility_timeout_seconds        = 60 -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_sqs_queue_policy.alerts will be destroyed
+  - resource "aws_sqs_queue_policy" "alerts" {
+      - id        = "http://127.0.0.1:5001/123456789012/quantflow-var12-alerts" -> null
+      - policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sqs:SendMessage"
+                      - Condition = {
+                          - ArnEquals = {
+                              - "aws:SourceArn" = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "sns.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-alerts"
+                      - Sid       = "FromAlertsTopic"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - queue_url = "http://127.0.0.1:5001/123456789012/quantflow-var12-alerts" -> null
+      - region    = "us-east-1" -> null
+    }
+
+  # aws_sqs_queue_redrive_policy.jobs will be destroyed
+  - resource "aws_sqs_queue_redrive_policy" "jobs" {
+      - id             = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs" -> null
+      - queue_url      = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs" -> null
+      - redrive_policy = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> null
+      - region         = "us-east-1" -> null
+    }
+
+  # docker_container.api will be destroyed
+  - resource "docker_container" "api" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "indicators-api",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - device_cgroup_rules                         = [] -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "BASE=14000",
+          - "INTERVAL=250",
+          - "SEED=1444",
+          - "STEP=6",
+          - "SYMBOL=LIMA",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "b7c887cf420b" -> null
+      - id                                          = "b7c887cf420bde7e84fd0bd5de780e594f449126922df4010edd2ba9fbca5935" -> null
+      - image                                       = "sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "local" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "quantflow-var12-api" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.17.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.17.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "5e:ff:79:89:d4:d5"
+              - network_name              = "bridge"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - platform                                    = "linux" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "no" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "10s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD-SHELL",
+              - "curl -fsS http://127.0.0.1:8080/health || exit 1",
+            ] -> null
+          - timeout        = "2s" -> null
+        }
+
+      - ports {
+          - external = 8012 -> null
+          - internal = 8080 -> null
+          - ip       = "0.0.0.0" -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # docker_image.api will be destroyed
+  - resource "docker_image" "api" {
+      - id           = "sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1quantflow/indicators-api:var12" -> null
+      - image_id     = "sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1" -> null
+      - keep_locally = true -> null
+      - name         = "quantflow/indicators-api:var12" -> null
+      - repo_digest  = "quantflow/indicators-api@sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1" -> null
+    }
+
+Plan: 0 to add, 0 to change, 22 to destroy.
+
+Changes to Outputs:
+  - alerts_queue_url = "http://127.0.0.1:5001/123456789012/quantflow-var12-alerts" -> null
+  - alerts_topic_arn = "arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts" -> null
+  - app_url          = "http://127.0.0.1:8012/health" -> null
+  - dlq_url          = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq" -> null
+  - jobs_queue_url   = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs" -> null
+  - raw_bucket       = "quantflow-var12-raw" -> null
+  - reports_bucket   = "quantflow-var12-reports" -> null
+  - role_arn         = "arn:aws:iam::123456789012:role/quantflow-var12-app" -> null
+  - table            = "quantflow-var12-windows" -> null
+docker_container.api: Destroying... [id=b7c887cf420bde7e84fd0bd5de780e594f449126922df4010edd2ba9fbca5935]
+docker_container.api: Destruction complete after 0s
+docker_image.api: Destroying... [id=sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1quantflow/indicators-api:var12]
+docker_image.api: Destruction complete after 0s
+aws_iam_role_policy.app: Destroying... [id=quantflow-var12-app:least-privilege]
+aws_s3_bucket_public_access_block.raw: Destroying... [id=quantflow-var12-raw]
+aws_sqs_queue_policy.alerts: Destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_s3_bucket_server_side_encryption_configuration.raw: Destroying... [id=quantflow-var12-raw]
+aws_s3_bucket_server_side_encryption_configuration.reports: Destroying... [id=quantflow-var12-reports]
+aws_s3_bucket_versioning.reports: Destroying... [id=quantflow-var12-reports]
+aws_s3_bucket_public_access_block.reports: Destroying... [id=quantflow-var12-reports]
+aws_sns_topic_subscription.alerts: Destroying... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3]
+aws_s3_bucket_lifecycle_configuration.raw: Destroying... [id=quantflow-var12-raw]
+aws_s3_bucket_lifecycle_configuration.reports: Destroying... [id=quantflow-var12-reports]
+aws_iam_role_policy.app: Destruction complete after 0s
+aws_sqs_queue_redrive_policy.jobs: Destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_s3_bucket_versioning.reports: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.raw: Destruction complete after 0s
+aws_s3_bucket_server_side_encryption_configuration.reports: Destruction complete after 0s
+aws_s3_bucket_versioning.raw: Destroying... [id=quantflow-var12-raw]
+aws_sns_topic_subscription.alerts: Destruction complete after 0s
+aws_s3_bucket_public_access_block.raw: Destruction complete after 0s
+aws_s3_bucket_public_access_block.reports: Destruction complete after 0s
+aws_dynamodb_table.windows: Destroying... [id=quantflow-var12-windows]
+aws_s3_bucket_lifecycle_configuration.reports: Destruction complete after 0s
+aws_s3_bucket_versioning.raw: Destruction complete after 0s
+aws_iam_role.app: Destroying... [id=quantflow-var12-app]
+aws_s3_bucket_lifecycle_configuration.raw: Destruction complete after 0s
+aws_dynamodb_table.windows: Destruction complete after 0s
+aws_s3_bucket.reports: Destroying... [id=quantflow-var12-reports]
+aws_iam_role.app: Destruction complete after 0s
+aws_s3_bucket.reports: Destruction complete after 0s
+aws_s3_bucket.raw: Destroying... [id=quantflow-var12-raw]
+aws_s3_bucket.raw: Destruction complete after 0s
+aws_sqs_queue_policy.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m10s elapsed]
+aws_sqs_queue_redrive_policy.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m10s elapsed]
+aws_sqs_queue_policy.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m20s elapsed]
+aws_sqs_queue_redrive_policy.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m20s elapsed]
+aws_sqs_queue_redrive_policy.jobs: Destruction complete after 25s
+aws_sqs_queue_policy.alerts: Destruction complete after 25s
+aws_sqs_queue.jobs: Destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_sqs_queue.dlq: Destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq]
+aws_sns_topic.alerts: Destroying... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts]
+aws_sqs_queue.alerts: Destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sns_topic.alerts: Destruction complete after 0s
+aws_sqs_queue.dlq: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq, 00m10s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m10s elapsed]
+aws_sqs_queue.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m10s elapsed]
+aws_sqs_queue.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m20s elapsed]
+aws_sqs_queue.dlq: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq, 00m20s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m20s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m30s elapsed]
+aws_sqs_queue.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m30s elapsed]
+aws_sqs_queue.dlq: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq, 00m30s elapsed]
+aws_sqs_queue.dlq: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq, 00m40s elapsed]
+aws_sqs_queue.jobs: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs, 00m40s elapsed]
+aws_sqs_queue.alerts: Still destroying... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts, 00m40s elapsed]
+aws_sqs_queue.jobs: Destruction complete after 42s
+aws_sqs_queue.dlq: Destruction complete after 42s
+aws_sqs_queue.alerts: Destruction complete after 42s
+
+Destroy complete! Resources: 22 destroyed.

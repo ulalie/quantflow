@@ -1,0 +1,127 @@
+# Сквозной проект quantflow: вся система поднимается одной командой
+#   docker compose up -d --build
+# Параметры варианта — только в файле .env (образец — env.example), не в этом описании.
+name: quantflow
+
+services:
+  moto:                                   # эмулятор программного интерфейса AWS (S3, SQS, SNS, Kinesis, DynamoDB)
+    image: motoserver/moto:5.2.3
+    ports: ["5001:5000"]
+
+  indicators-api:                         # REST-сервис показателей (занятие 8), три реплики за шлюзом
+    build: { context: ., dockerfile: services/indicators-api/Dockerfile }
+    image: quantflow/indicators-api:var12
+    environment: { SYMBOL: "${SYMBOL}", SEED: "${SEED}", BASE: "${BASE}", STEP: "${STEP}", INTERVAL: "${INTERVAL}" }
+    deploy: { replicas: 3 }
+
+  signal-api:                             # собственный микросервис (занятие 10): сигнал buy/sell/hold по rsi и тренд по sma
+    build: { context: ., dockerfile: services/signal-api/Dockerfile }
+    image: quantflow/signal-api:var12
+    environment:
+      SYMBOL: "${SYMBOL}"
+      SEED: "${SEED}"
+      BASE: "${BASE}"
+      STEP: "${STEP}"
+      INTERVAL: "${INTERVAL}"
+      SMA: "${SMA}"
+      RSI: "${RSI}"
+      RSI_LOW: "${RSI_LOW}"
+      RSI_HIGH: "${RSI_HIGH}"
+      SIGNAL_COUNT: "${SIGNAL_COUNT}"
+    deploy: { replicas: 2 }
+
+  risk-model:                             # компонент модели (занятие 8), свой контракт
+    build: { context: services/risk-model }
+    image: quantflow/risk-model:var12
+
+  gateway:                                # шлюз: круговой обход реплик, повтор при отказе
+    image: nginx:1.29-alpine
+    volumes: ["./deploy/nginx/nginx-signal.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["${REST_PORT}:80"]
+    depends_on:
+      indicators-api: { condition: service_healthy }
+      risk-model: { condition: service_healthy }
+      signal-api: { condition: service_healthy }
+
+  quote-service:                          # потоковые вызовы gRPC (занятие 9)
+    build: { context: ., dockerfile: services/quote-service/Dockerfile }
+    image: quantflow/quote-service:var12
+    environment: { SYMBOL: "${SYMBOL}", SEED: "${SEED}", BASE: "${BASE}", STEP: "${STEP}", INTERVAL: "${INTERVAL}", SMA: "${SMA}", RSI: "${RSI}" }
+    ports: ["${GRPC_PORT}:50051"]
+
+  tick-feed:                              # поток котировок по TCP (занятие 6)
+    build: { context: ., dockerfile: docker/Dockerfile.feed }
+    image: quantflow/tick-feed:var12
+    command: ["tick-server", "--port", "9001", "--symbol", "${SYMBOL}", "--seed", "${SEED}",
+              "--base", "${BASE}", "--step", "${STEP}", "--interval", "${INTERVAL}"]
+    ports: ["${FEED_PORT}:9001"]
+
+  # ---------- разовые задачи: docker compose run --rm <имя> ----------
+  quant-cli:                              # ядро расчётов (занятие 5)
+    build: { context: ., dockerfile: docker/Dockerfile.quant-cli }
+    image: quantflow/quant-cli:var12
+    profiles: ["jobs"]
+    command: ["--symbol", "${SYMBOL}", "--seed", "${SEED}", "--base", "${BASE}", "--step", "${STEP}",
+              "--interval", "${INTERVAL}", "--count", "1000", "--sma", "${SMA}", "--ema", "${EMA}", "--rsi", "${RSI}"]
+
+  reporter:                               # отчёт через шлюз → хранилище S3 (эмулятор)
+    build: { context: jobs }
+    image: quantflow/reporter:var12
+    profiles: ["jobs"]
+    environment:
+      GATEWAY: "http://gateway"
+      SYMBOL: "${SYMBOL}"
+      SEED: "${SEED}"
+      BASE: "${BASE}"
+      STEP: "${STEP}"
+      INTERVAL: "${INTERVAL}"
+      COUNT: "1000"
+      SMA: "${SMA}"
+      EMA: "${EMA}"
+      RSI: "${RSI}"
+      BUCKET: "${BUCKET}"
+      AWS_ENDPOINT_URL: "http://moto:5000"
+      AWS_ACCESS_KEY_ID: "test"
+      AWS_SECRET_ACCESS_KEY: "test"
+      AWS_DEFAULT_REGION: "us-east-1"
+    depends_on: [gateway, moto]
+
+  messaging:                              # очередь, тема и поток (занятие 10): сценарии каталога messaging
+    image: quantflow/reporter:var12       # тот же образ: Python 3.12 + boto3
+    profiles: ["jobs"]
+    working_dir: /m
+    volumes: ["./messaging:/m:ro"]
+    environment:
+      AWS_ENDPOINT_URL: "http://moto:5000"
+      AWS_ACCESS_KEY_ID: "test"
+      AWS_SECRET_ACCESS_KEY: "test"
+      AWS_DEFAULT_REGION: "us-east-1"
+    depends_on: [moto]
+
+  mc-var:                                 # расчёт меры риска VaR/ES методом Монте-Карло (занятие 11)
+    build: { context: ., dockerfile: docker/Dockerfile.mcvar }
+    image: quantflow/mc-var:var12
+    profiles: ["jobs"]
+
+  indicators-api-secure:                  # защищённый контур (занятие 12): TLS + токен JWT + ограничение частоты
+    build: { context: ., dockerfile: services/indicators-api-secure/Dockerfile }
+    image: quantflow/indicators-api-secure:var12
+    environment:
+      PORT: "8452"
+      SYMBOL: "${SYMBOL}"
+      SEED: "${SEED}"
+      BASE: "${BASE}"
+      STEP: "${STEP}"
+      INTERVAL: "${INTERVAL}"
+      TLS_CERT: /pki/server.crt
+      TLS_KEY: /pki/server.key
+      JWT_SECRET: "${JWT_SECRET}"             # секрет только в .env; в облаке — Secrets Manager
+      RATE_LIMIT_RPS: "${RATE_LIMIT_RPS}"
+      RATE_LIMIT_BURST: "${RATE_LIMIT_BURST}"
+    volumes: ["./pki:/pki:ro"]                # ключи подключаются при запуске, в образ не попадают
+    ports: ["${TLS_PORT}:8452"]
+
+  crypto:                                 # утилиты: aes-gcm, jwt-tool, sigv4-demo
+    build: { context: security }
+    image: quantflow/quant-crypto:var12
+    profiles: ["jobs"]

@@ -1,0 +1,14 @@
+NAME                              CPU(cores)   MEMORY(bytes)   
+indicators-api-57dcd6ffb5-lr5v9   1m           1Mi             
+indicators-api-57dcd6ffb5-wbcxt   1m           2Mi             
+NAME             REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+indicators-api   Deployment/indicators-api   cpu: 1%/60%   2         10        2          7m56s
+NAME                              READY   STATUS    RESTARTS   AGE
+indicators-api-57dcd6ffb5-lr5v9   1/1     Running   0          5m5s
+indicators-api-57dcd6ffb5-wbcxt   1/1     Running   0          5m5s
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       7m56s                  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  7m56s                  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedGetResourceMetric       4m56s (x2 over 5m11s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)

@@ -1,0 +1,14 @@
+__pycache__/
+pki/*.key
+.env
+pki/*.csr
+pki/*.srl
+build/
+b_*/
+lake/raw/
+lake/curated/
+__pycache__/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package quant.v1;
+
+// Одна котировка. Номера полей (1..4) — часть формата: их нельзя менять после публикации.
+message Tick {
+  string symbol   = 1;
+  int64  ts_ms    = 2;  // мс от 1970-01-01T00:00:00Z
+  int64  price_cents = 3;
+  int64  volume   = 4;
+  string venue    = 5;  // добавлено в задании 3: площадка
+}
+
+message TickBatch {
+  repeated Tick ticks = 1;
+}

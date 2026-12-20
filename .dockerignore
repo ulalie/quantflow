@@ -1,0 +1,12 @@
+build/
+.git/
+**/__pycache__/
+*.drawio
+data/
+docs/
+reports/
+diagrams/
+lake/raw/
+lake/curated/
+pki/
+.env

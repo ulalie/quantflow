@@ -1,0 +1,117 @@
+docker_image.api: Refreshing state... [id=sha256:af16c4ca7299fd39419b24f8bd1c3885235abf65c1d38055b3779549a3351dc1quantflow/indicators-api:var12]
+docker_container.api: Refreshing state... [id=b7c887cf420bde7e84fd0bd5de780e594f449126922df4010edd2ba9fbca5935]
+data.aws_iam_policy_document.assume: Reading...
+aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts]
+aws_sqs_queue.dlq: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq]
+aws_sqs_queue.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_sqs_queue.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+aws_s3_bucket.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_dynamodb_table.windows: Refreshing state... [id=quantflow-var12-windows]
+aws_s3_bucket.raw: Refreshing state... [id=quantflow-var12-raw]
+data.aws_iam_policy_document.assume: Read complete after 0s [id=1077804475]
+aws_iam_role.app: Refreshing state... [id=quantflow-var12-app]
+aws_sns_topic_subscription.alerts: Refreshing state... [id=arn:aws:sns:us-east-1:123456789012:quantflow-var12-alerts:99cbe2b8-1fd3-449e-b19c-711c79e325c3]
+data.aws_iam_policy_document.alerts_queue: Reading...
+data.aws_iam_policy_document.alerts_queue: Read complete after 0s [id=3983993385]
+aws_sqs_queue_policy.alerts: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-alerts]
+aws_s3_bucket_versioning.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_server_side_encryption_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_public_access_block.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_lifecycle_configuration.reports: Refreshing state... [id=quantflow-var12-reports]
+aws_s3_bucket_public_access_block.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_versioning.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_server_side_encryption_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+aws_s3_bucket_lifecycle_configuration.raw: Refreshing state... [id=quantflow-var12-raw]
+data.aws_iam_policy_document.app: Reading...
+data.aws_iam_policy_document.app: Read complete after 0s [id=3878925153]
+aws_iam_role_policy.app: Refreshing state... [id=quantflow-var12-app:least-privilege]
+aws_sqs_queue_redrive_policy.jobs: Refreshing state... [id=http://127.0.0.1:5001/123456789012/quantflow-var12-jobs]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_sqs_queue.dlq has been deleted
+  - resource "aws_sqs_queue" "dlq" {
+      - arn                               = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs-dlq" -> null
+        id                                = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq"
+        name                              = "quantflow-var12-jobs-dlq"
+        tags                              = {
+            "ManagedBy" = "terraform"
+            "Project"   = "quantflow"
+            "Variant"   = "12"
+        }
+      - url                               = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq" -> null
+        # (18 unchanged attributes hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_sqs_queue.dlq will be created
+  + resource "aws_sqs_queue" "dlq" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = 0
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "quantflow-var12-jobs-dlq"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "us-east-1"
+      + sqs_managed_sse_enabled           = true
+      + tags                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "quantflow"
+          + "Variant"   = "12"
+        }
+      + tags_all                          = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "quantflow"
+          + "Variant"   = "12"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 30
+    }
+
+  # aws_sqs_queue_redrive_policy.jobs will be updated in-place
+  ~ resource "aws_sqs_queue_redrive_policy" "jobs" {
+        id             = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs"
+      ~ redrive_policy = jsonencode(
+            {
+              - deadLetterTargetArn = "arn:aws:sqs:us-east-1:123456789012:quantflow-var12-jobs-dlq"
+              - maxReceiveCount     = 3
+            }
+        ) -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ dlq_url          = "http://127.0.0.1:5001/123456789012/quantflow-var12-jobs-dlq" -> (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
